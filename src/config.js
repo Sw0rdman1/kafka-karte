@@ -10,10 +10,17 @@ function required(name) {
 }
 
 export const config = {
-  brokers: required("KAFKA_BROKERS").split(","),
-  topics: {
-    events: required("TOPIC_EVENTS"),
-    notifications: required("TOPIC_NOTIFICATIONS"),
-    dlq: required("TOPIC_DLQ"),
-  },
-};
+    brokers: required("KAFKA_BROKERS").split(","),
+    topics: {
+      events: required("TOPIC_EVENTS"),
+      notifications: required("TOPIC_NOTIFICATIONS"),
+      dlq: required("TOPIC_DLQ"),
+    },
+    postgres: {
+      host: required("POSTGRES_HOST"),
+      port: Number(required("POSTGRES_PORT")),
+      user: required("POSTGRES_USER"),
+      password: required("POSTGRES_PASSWORD"),
+      database: required("POSTGRES_DB"),
+    },
+  };

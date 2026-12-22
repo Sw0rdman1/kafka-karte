@@ -1,7 +1,8 @@
 {
   "dependencies": {
     "@confluentinc/kafka-javascript": "^1.11.1",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
   },
   "type": "module"
 }
