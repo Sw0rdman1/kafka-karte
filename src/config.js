@@ -12,6 +12,7 @@ function required(name) {
 export const config = {
     brokers: required("KAFKA_BROKERS").split(","),
     paymentTimeoutMs: Number(required("PAYMENT_TIMEOUT_SECONDS")) * 1000,
+    dashboardPort: Number(required("DASHBOARD_PORT")),
     topics: {
       events: required("TOPIC_EVENTS"),
       notifications: required("TOPIC_NOTIFICATIONS"),

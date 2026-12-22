@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prodaja karata</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; color: #1f2328; background: #fcfcfb; }
+    h2 { font-size: 18px; margin-top: 36px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .tile { border: 1px solid #dddddd; border-radius: 8px; padding: 16px; }
+    .tile span { color: #59636e; font-size: 14px; }
+    .tile strong { display: block; font-size: 26px; margin-top: 4px; }
+    .row { margin: 14px 0; }
+    .label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+    .bar { height: 14px; background: #2a78d6; border-radius: 0 4px 4px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e5e5; }
+    #error { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <h1>Prodaja karata za koncerte</h1>
+  <p id="error"></p>
+
+  <div class="tiles">
+    <div class="tile"><span>Prihod</span><strong id="revenue">-</strong></div>
+    <div class="tile"><span>Prodate karte</span><strong id="tickets">-</strong></div>
+    <div class="tile"><span>Čekaju uplatu</span><strong id="waiting">-</strong></div>
+    <div class="tile"><span>Otkazane rezervacije</span><strong id="cancelled">-</strong></div>
+  </div>
+
+  <h2>Prihod po koncertu</h2>
+  <div id="concerts"></div>
+
+  <h2>Poslednji događaji</h2>
+  <table>
+    <thead><tr><th>Vreme</th><th>Događaj</th><th>Rezervacija</th><th>Koncert</th></tr></thead>
+    <tbody id="events"></tbody>
+  </table>
+
+  <script>
+    const NAMES = {
+      ticket_reserved: "Rezervisana",
+      ticket_paid: "Plaćena",
+      ticket_cancelled: "Otkazana",
+      ticket_scanned: "Skenirana",
+    };
+    const byId = (id) => document.getElementById(id);
+    const rsd = (value) => `${value.toLocaleString("sr-Latn-RS")} RSD`;
+
+    // textContent umesto innerHTML: tekst iz baze se nikad ne izvršava kao kod
+    function element(tag, text = "", className = "") {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function concertRow(concert, max) {
+      const row = element("div", "", "row");
+      const label = element("div", "", "label");
+      label.append(
+        element("span", concert.concert),
+        element("span", `${rsd(concert.revenue)} (karata: ${concert.tickets})`),
+      );
+      const bar = element("div", "", "bar");
+      bar.style.width = `${(concert.revenue / max) * 100}%`;
+      row.append(label, bar);
+      return row;
+    }
+
+    function eventRow(event) {
+      const row = element("tr");
+      row.append(
+        element("td", new Date(event.event_time).toLocaleTimeString("sr-Latn-RS")),
+        element("td", NAMES[event.event_type]),
+        element("td", event.reservation_id),
+        element("td", event.concert),
+      );
+      return row;
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch("/api/stats");
+        if (!response.ok) throw new Error(response.status);
+        const { totals, concerts, events } = await response.json();
+
+        byId("revenue").textContent = rsd(totals.revenue);
+        byId("tickets").textContent = totals.tickets;
+        byId("waiting").textContent = totals.waiting;
+        byId("cancelled").textContent = totals.cancelled;
+
+        const max = Math.max(...concerts.map((c) => c.revenue));
+        byId("concerts").replaceChildren(...concerts.map((c) => concertRow(c, max)));
+        byId("events").replaceChildren(...events.map(eventRow));
+        byId("error").textContent = "";
+      } catch {
+        byId("error").textContent = "Podaci trenutno nisu dostupni.";
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>
