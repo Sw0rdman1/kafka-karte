@@ -5,5 +5,12 @@
     "express": "^5.3.0",
     "pg": "^8.23.1"
   },
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "producer": "node src/apps/producer.js",
+    "consumer": "node src/apps/consumer.js",
+    "processor": "node src/apps/processor.js",
+    "dashboard": "node src/apps/dashboard.js",
+    "check": "node scripts/check-validator.js"
+  }
 }

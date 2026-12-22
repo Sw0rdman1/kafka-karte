@@ -1,7 +1,7 @@
 import Confluent from "@confluentinc/kafka-javascript";
-import { config } from "./config.js";
-import { pool, saveEvent } from "./db.js";
-import { parseEvent } from "./validator.js";
+import { config } from "../shared/config.js";
+import { pool, saveEvent } from "../shared/db.js";
+import { parseEvent } from "../events/validator.js";
 
 const { Kafka } = Confluent.KafkaJS;
 

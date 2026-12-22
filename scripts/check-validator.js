@@ -1,5 +1,5 @@
-import { generateInvalid, generateReservation } from "./generator.js";
-import { parseEvent } from "./validator.js";
+import { generateInvalid, generateReservation } from "../src/events/generator.js";
+import { parseEvent } from "../src/events/validator.js";
 
 const messages = [...generateReservation()];
 for (let i = 0; i < 8; i++) messages.push(generateInvalid());

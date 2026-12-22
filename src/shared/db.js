@@ -1,6 +1,6 @@
 import pg from "pg";
 import { config } from "./config.js";
-import { EVENT_TYPES } from "./events.js";
+import { EVENT_TYPES } from "../events/events.js";
 
 export const pool = new pg.Pool(config.postgres);
 

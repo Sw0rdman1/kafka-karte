@@ -52,14 +52,15 @@ producer.js ──> ticket-events ──┬──> consumer.js ──┬──> 
 
 | Fajl | Uloga |
 |---|---|
-| `src/producer.js` | Producer: šalje nasumične ispravne i neispravne poruke |
-| `src/consumer.js` | Consumer: proverava poruke, upisuje ih u bazu ili šalje u DLQ |
-| `src/processor.js` | Producer-Consumer: šalje obaveštenja i otkazuje neplaćene rezervacije |
-| `src/dashboard.js` | Express aplikacija koja prikazuje statistiku iz baze |
-| `src/generator.js` | Pravi nasumične poruke za simulaciju |
-| `src/validator.js` | Provera strukture i vrednosti događaja |
-| `src/db.js` | Upis u PostgreSQL |
-| `src/config.js` | Čitanje podešavanja iz env varijabli |
+| `src/apps/producer.js` | Producer: šalje nasumične ispravne i neispravne poruke |
+| `src/apps/consumer.js` | Consumer: proverava poruke, upisuje ih u bazu ili šalje u DLQ |
+| `src/apps/processor.js` | Producer-Consumer: šalje obaveštenja i otkazuje neplaćene rezervacije |
+| `src/apps/dashboard.js` | Express aplikacija koja prikazuje statistiku iz baze |
+| `src/events/events.js` | Tipovi i struktura događaja |
+| `src/events/generator.js` | Pravi nasumične poruke za simulaciju |
+| `src/events/validator.js` | Provera strukture i vrednosti događaja |
+| `src/shared/db.js` | Upis u PostgreSQL |
+| `src/shared/config.js` | Čitanje podešavanja iz env varijabli |
 
 ### Topic-i
 
@@ -128,10 +129,10 @@ sh scripts/create_topics.sh
 Svaku aplikaciju pokrenuti u posebnom terminalu:
 
 ```sh
-node src/consumer.js
-node src/processor.js
-node src/dashboard.js
-node src/producer.js 50
+npm run consumer
+npm run processor
+npm run dashboard
+npm run producer 50
 ```
 
 Broj na kraju je broj rezervacija koje producer simulira.
@@ -139,7 +140,7 @@ Broj na kraju je broj rezervacija koje producer simulira.
 - Dashboard: http://localhost:3000
 - Kafka UI: http://localhost:8080
 
-Provera validacije bez Kafke: `node src/check-validator.js`
+Provera validacije bez Kafke: `npm run check`
 
 Gašenje: `docker compose down`. Komanda `docker compose down -v` briše i podatke.
 
@@ -153,7 +154,6 @@ Gašenje: `docker compose down`. Komanda `docker compose down -v` briše i podat
 | `TOPIC_EVENTS`, `TOPIC_NOTIFICATIONS`, `TOPIC_DLQ` | Imena topic-a |
 | `PAYMENT_TIMEOUT_SECONDS` | Rok za plaćanje rezervacije |
 | `DASHBOARD_PORT` | Port dashboarda |
-
 
 ## 7. Izvori
 

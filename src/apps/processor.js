@@ -1,8 +1,8 @@
 import Confluent from "@confluentinc/kafka-javascript";
-import { config } from "./config.js";
-import { pool } from "./db.js";
-import { createEvent, EVENT_TYPES } from "./events.js";
-import { parseEvent } from "./validator.js";
+import { config } from "../shared/config.js";
+import { pool } from "../shared/db.js";
+import { createEvent, EVENT_TYPES } from "../events/events.js";
+import { parseEvent } from "../events/validator.js";
 
 const { Kafka } = Confluent.KafkaJS;
 

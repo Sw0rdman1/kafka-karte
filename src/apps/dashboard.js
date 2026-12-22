@@ -1,6 +1,6 @@
 import express from "express";
-import { config } from "./config.js";
-import { pool } from "./db.js";
+import { config } from "../shared/config.js";
+import { pool } from "../shared/db.js";
 
 const app = express();
 app.use(express.static("public"));

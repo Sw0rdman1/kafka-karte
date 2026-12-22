@@ -1,6 +1,6 @@
 import Confluent from "@confluentinc/kafka-javascript";
-import { config } from "./config.js";
-import { generateInvalid, generateReservation } from "./generator.js";
+import { config } from "../shared/config.js";
+import { generateInvalid, generateReservation } from "../events/generator.js";
 
 const { Kafka } = Confluent.KafkaJS;
 
