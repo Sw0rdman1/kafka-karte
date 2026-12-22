@@ -47,18 +47,15 @@ async function handleMessage({ message }) {
   if (event_type === EVENT_TYPES.RESERVED) addPending(reservation_id, payload.concert);
   else pending.delete(reservation_id);
 
+  const text = `${payload.concert}: ${NOTIFICATIONS[event_type]}`;
   await producer.send({
     topic: config.topics.notifications,
     messages: [{
       key: reservation_id,
-      value: JSON.stringify({
-        event_id,
-        reservation_id,
-        text: `${payload.concert}: ${NOTIFICATIONS[event_type]}`,
-      }),
+      value: JSON.stringify({ event_id, reservation_id, text }),
     }],
   });
-  console.log(`OBAVEŠTENJE ${reservation_id} ${event_type}`);
+  console.log(`OBAVEŠTENJE ${reservation_id} ${text}`);
 }
 
 // Otkazuje rezervacije kojima je istekao rok za plaćanje
