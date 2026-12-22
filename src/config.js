@@ -1,0 +1,19 @@
+import "dotenv/config";
+
+// Čita env varijablu i odmah javlja grešku ako nije podešena
+function required(name) {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Nedostaje ${name} u .env fajlu`);
+  }
+  return value;
+}
+
+export const config = {
+  brokers: required("KAFKA_BROKERS").split(","),
+  topics: {
+    events: required("TOPIC_EVENTS"),
+    notifications: required("TOPIC_NOTIFICATIONS"),
+    dlq: required("TOPIC_DLQ"),
+  },
+};
